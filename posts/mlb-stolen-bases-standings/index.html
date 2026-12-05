@@ -371,9 +371,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<p>The 2023 season was a significant one for Major League Baseball. The biggest reason? A variety of rule changes that changed the sport for the foreseeable future.</p>
-<p>Three main rule changes took effect before the season began: an added pitch clock, defensive shift restrictions and bigger bases. The pitch clock and defensive shift changes were the most notable, but bigger bases had a more difficult impact to measure.</p>
-<p>The logical assumption would be that bigger bases set the tone for more running on the basepaths. Teams without power-hitting lineups needed other ways to score runs, and stealing was the logical solution. But did more steals actually lead to more wins?</p>
+<p>Major League Baseball introduced three main rule changes before the 2023 season: a pitch clock, defensive shift restrictions and bigger bases. One of the biggest questions surrounding those rule changes was whether bigger bases would encourage more stealing. And they did, but did stealing more bases actually lead to more wins?</p>
 <p>First, let’s take a look at how much steals actually increased over the years. By using a line chart that shows a five-year stretch that includes two years before the rule change took place, we can view stolen base trends per game.</p>
 <p>Two teams are included. The Tampa Bay Rays led the league in steals per game from 2021 to 2025, and the San Francisco Giants recorded the fewest steals over this stretch. The light grey lines are individual teams, while the black line shows the league average.</p>
 <div class="cell">
@@ -465,7 +463,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="fl">0.20</span>, <span class="fl">1.40</span>)) <span class="sc">+</span></span>
 <span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
 <span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Stolen bases are back, and they have been for a while"</span>,</span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Since the bases got bigger in 2023, stolen bases have increased... for the most part."</span>,</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Since MLB's bases got bigger in 2023, stolen bases have increased. The black league-average line shows that."</span>,</span>
 <span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Season"</span>,</span>
 <span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Stolen bases per game"</span>,</span>
 <span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Highlighted teams"</span>,</span>
@@ -494,59 +492,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>team_avgs <span class="ot">&lt;-</span> team_data <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Tm) <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">avg_sb =</span> <span class="fu">mean</span> (sb_per_game),</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">avg_runs =</span> <span class="fu">mean</span>(runs_per_game),</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">avg_win =</span> <span class="fu">mean</span>(win_pct)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span> () <span class="sc">|&gt;</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(avg_sb)) <span class="sc">|&gt;</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rank =</span> <span class="fu">row_number</span>()) <span class="sc">|&gt;</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">steal_rank =</span> <span class="fu">case_when</span>(</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    rank <span class="sc">&lt;=</span> <span class="dv">5</span> <span class="sc">~</span> <span class="st">"Top five in steals"</span>,</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    rank <span class="sc">&lt;=</span> <span class="dv">25</span> <span class="sc">~</span> <span class="st">"Everyone else"</span>,</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    rank <span class="sc">&gt;</span> <span class="dv">25</span> <span class="sc">~</span> <span class="st">"Bottom five in steals"</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  ))</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>highlighted_teams <span class="ot">&lt;-</span> team_avgs <span class="sc">|&gt;</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(steal_rank <span class="sc">!=</span> <span class="st">"Everyone else"</span>)</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(team_avgs, <span class="fu">aes</span>(<span class="at">x =</span> avg_sb, <span class="at">y =</span> avg_win)) <span class="sc">+</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span> (<span class="at">color =</span> <span class="st">"lightgrey"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> highlighted_teams,</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">color =</span> steal_rank),</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span> (<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> highlighted_teams,</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span> (<span class="at">label =</span> Tm),</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">3.5</span></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(</span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Top five in steals"</span> <span class="ot">=</span> <span class="st">"forestgreen"</span>,</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bottom five in steals"</span> <span class="ot">=</span> <span class="st">"#C0392B"</span></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Do MLB teams that steal more bases win more games?"</span>,</span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Each dot is one MLB team's average from 2021-2025. There is a slight trend here:"</span>,</span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Average stolen bases per game"</span>,</span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Average winning percentage"</span>,</span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Highlighted teams"</span>,</span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: Baseball Reference | By Kyler Cox"</span></span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">15</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>),</span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>),</span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>()</span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>highlighted_teams <span class="ot">&lt;-</span> team_avgs <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(steal_rank <span class="sc">!=</span> <span class="st">"Everyone else"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(team_avgs, <span class="fu">aes</span>(<span class="at">x =</span> avg_sb, <span class="at">y =</span> avg_win)) <span class="sc">+</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span> (<span class="at">color =</span> <span class="st">"lightgrey"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> highlighted_teams,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">color =</span> steal_rank),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span> (<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> highlighted_teams,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span> (<span class="at">label =</span> Tm),</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">3.5</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Top five in steals"</span> <span class="ot">=</span> <span class="st">"forestgreen"</span>,</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bottom five in steals"</span> <span class="ot">=</span> <span class="st">"#C0392B"</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Do MLB teams that steal more bases win more games?"</span>,</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Each dot is one MLB team's average from 2021-2025. Typically, teams that stole more, won more."</span>,</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Average stolen bases per game"</span>,</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Average winning percentage"</span>,</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Highlighted teams"</span>,</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: Baseball Reference | By Kyler Cox"</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">15</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>),</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>),</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>()</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -557,7 +539,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>As we can see, there is some correlation to higher win totals. The Brewers, Rays and Guardians have the three highest stolen base totals over that stretch, and all three are above the average league winning percentage over the last five years.</p>
-<p>However, the results aren’t otherworldly, despite suggesting that steals do help. The Royals and Cubs both fall below the winning percentage threshold, with Kansas City posting a .448 winning percentage over that stretch despite stealing .79 bases per game. The same can be said for the Cubs, who stole the same number of bases and were slightly below the average win percentage at .497.</p>
+<p>However, the results aren’t otherworldly, despite suggesting that steals do help. The Royals and Cubs both fall below the winning percentage threshold, with Kansas City posting a .448 winning percentage over that stretch despite stealing 0.79 bases per game. The same can be said for the Cubs, who stole the same number of bases and were slightly below the average win percentage at .497.</p>
 <p>On the other side of the chart, the only team above the average win threshold was the Giants (.528) despite their league-low steal totals. The Tigers and Twins were just below .500, while the White Sox and Rockies sat as two of the worst teams in MLB from 2021-2025.</p>
 <p>This raises a question: If steals do help teams win more, at least slightly, that must mean they help teams score more runs, right? To find the answer, let’s look at a table chart that displays steals per game and winning percentage, categorized by runs per game.</p>
 <div class="cell">
@@ -575,7 +557,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"How MLB's most and least active base-stealing teams compare:"</span>,</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Looking at runs, teams who steal more (Green) typically score more than those who don't (Red)."</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Green highlights the five teams with the most steals per game, while red identifies the five with the fewest, categorized by runs per game."</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">cell_text</span>(<span class="at">color=</span> <span class="st">"black"</span>, <span class="at">weight =</span> <span class="st">"bold"</span>, <span class="at">align =</span> <span class="st">"left"</span>),</span>
@@ -618,23 +600,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="rlmfzaaaav" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#rlmfzaaaav table {
+<div id="fkzomjezsn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fkzomjezsn table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#rlmfzaaaav thead, #rlmfzaaaav tbody, #rlmfzaaaav tfoot, #rlmfzaaaav tr, #rlmfzaaaav td, #rlmfzaaaav th {
+#fkzomjezsn thead, #fkzomjezsn tbody, #fkzomjezsn tfoot, #fkzomjezsn tr, #fkzomjezsn td, #fkzomjezsn th {
   border-style: none;
 }
 
-#rlmfzaaaav p {
+#fkzomjezsn p {
   margin: 0;
   padding: 0;
 }
 
-#rlmfzaaaav .gt_table {
+#fkzomjezsn .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -660,12 +642,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#rlmfzaaaav .gt_caption {
+#fkzomjezsn .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#rlmfzaaaav .gt_title {
+#fkzomjezsn .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -677,7 +659,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#rlmfzaaaav .gt_subtitle {
+#fkzomjezsn .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -689,7 +671,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#rlmfzaaaav .gt_heading {
+#fkzomjezsn .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -701,13 +683,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#rlmfzaaaav .gt_bottom_border {
+#fkzomjezsn .gt_bottom_border {
   border-bottom-style: none;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#rlmfzaaaav .gt_col_headings {
+#fkzomjezsn .gt_col_headings {
   border-top-style: none;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -722,7 +704,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#rlmfzaaaav .gt_col_heading {
+#fkzomjezsn .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -742,7 +724,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#rlmfzaaaav .gt_column_spanner_outer {
+#fkzomjezsn .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -754,15 +736,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#rlmfzaaaav .gt_column_spanner_outer:first-child {
+#fkzomjezsn .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#rlmfzaaaav .gt_column_spanner_outer:last-child {
+#fkzomjezsn .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#rlmfzaaaav .gt_column_spanner {
+#fkzomjezsn .gt_column_spanner {
   border-bottom-style: none;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -774,11 +756,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#rlmfzaaaav .gt_spanner_row {
+#fkzomjezsn .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#rlmfzaaaav .gt_group_heading {
+#fkzomjezsn .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -804,7 +786,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#rlmfzaaaav .gt_empty_group_heading {
+#fkzomjezsn .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -819,15 +801,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#rlmfzaaaav .gt_from_md > :first-child {
+#fkzomjezsn .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#rlmfzaaaav .gt_from_md > :last-child {
+#fkzomjezsn .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#rlmfzaaaav .gt_row {
+#fkzomjezsn .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -846,7 +828,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#rlmfzaaaav .gt_stub {
+#fkzomjezsn .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -859,7 +841,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#rlmfzaaaav .gt_stub_row_group {
+#fkzomjezsn .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -873,15 +855,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#rlmfzaaaav .gt_row_group_first td {
+#fkzomjezsn .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#rlmfzaaaav .gt_row_group_first th {
+#fkzomjezsn .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#rlmfzaaaav .gt_summary_row {
+#fkzomjezsn .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -891,16 +873,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#rlmfzaaaav .gt_first_summary_row {
+#fkzomjezsn .gt_first_summary_row {
   border-top-style: none;
   border-top-color: #D3D3D3;
 }
 
-#rlmfzaaaav .gt_first_summary_row.thick {
+#fkzomjezsn .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#rlmfzaaaav .gt_last_summary_row {
+#fkzomjezsn .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -910,7 +892,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#rlmfzaaaav .gt_grand_summary_row {
+#fkzomjezsn .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -920,7 +902,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#rlmfzaaaav .gt_first_grand_summary_row {
+#fkzomjezsn .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -930,7 +912,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#rlmfzaaaav .gt_last_grand_summary_row_top {
+#fkzomjezsn .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -940,11 +922,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#rlmfzaaaav .gt_striped {
+#fkzomjezsn .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#rlmfzaaaav .gt_table_body {
+#fkzomjezsn .gt_table_body {
   border-top-style: none;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -953,7 +935,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#rlmfzaaaav .gt_footnotes {
+#fkzomjezsn .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -967,7 +949,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#rlmfzaaaav .gt_footnote {
+#fkzomjezsn .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -976,7 +958,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#rlmfzaaaav .gt_sourcenotes {
+#fkzomjezsn .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -990,7 +972,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#rlmfzaaaav .gt_sourcenote {
+#fkzomjezsn .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -998,72 +980,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#rlmfzaaaav .gt_left {
+#fkzomjezsn .gt_left {
   text-align: left;
 }
 
-#rlmfzaaaav .gt_center {
+#fkzomjezsn .gt_center {
   text-align: center;
 }
 
-#rlmfzaaaav .gt_right {
+#fkzomjezsn .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#rlmfzaaaav .gt_font_normal {
+#fkzomjezsn .gt_font_normal {
   font-weight: normal;
 }
 
-#rlmfzaaaav .gt_font_bold {
+#fkzomjezsn .gt_font_bold {
   font-weight: bold;
 }
 
-#rlmfzaaaav .gt_font_italic {
+#fkzomjezsn .gt_font_italic {
   font-style: italic;
 }
 
-#rlmfzaaaav .gt_super {
+#fkzomjezsn .gt_super {
   font-size: 65%;
 }
 
-#rlmfzaaaav .gt_footnote_marks {
+#fkzomjezsn .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#rlmfzaaaav .gt_asterisk {
+#fkzomjezsn .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#rlmfzaaaav .gt_indent_1 {
+#fkzomjezsn .gt_indent_1 {
   text-indent: 5px;
 }
 
-#rlmfzaaaav .gt_indent_2 {
+#fkzomjezsn .gt_indent_2 {
   text-indent: 10px;
 }
 
-#rlmfzaaaav .gt_indent_3 {
+#fkzomjezsn .gt_indent_3 {
   text-indent: 15px;
 }
 
-#rlmfzaaaav .gt_indent_4 {
+#fkzomjezsn .gt_indent_4 {
   text-indent: 20px;
 }
 
-#rlmfzaaaav .gt_indent_5 {
+#fkzomjezsn .gt_indent_5 {
   text-indent: 25px;
 }
 
-#rlmfzaaaav .katex-display {
+#fkzomjezsn .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#rlmfzaaaav div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fkzomjezsn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1074,7 +1056,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td colspan="4" class="gt_heading gt_title gt_font_normal" style="text-align: left; color: #000000; font-weight: bold;">How MLB's most and least active base-stealing teams compare:</td>
 </tr>
 <tr class="gt_heading even">
-<td colspan="4" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style="text-align: left; color: #000000;">Looking at runs, teams who steal more (Green) typically score more than those who don't (Red).</td>
+<td colspan="4" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style="text-align: left; color: #000000;">Green highlights the five teams with the most steals per game, while red identifies the five with the fewest, categorized by runs per game.</td>
 </tr>
 <tr class="gt_col_headings header">
 <th id="Tm" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="border-bottom-width: 3px; border-bottom-style: solid; border-bottom-color: #000000; font-size: 14; font-weight: bold" scope="col">Team</th>
@@ -1155,10 +1137,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Like chart two, the green represents the top five in steals, and the red represents the bottom five over the five-year stretch. The table shows that for the top three teams, stolen bases did turn into runs. The Brewers, Cubs and Rays all rank in the top five for steals, while leading the group in runs scored.</p>
+<p>Like chart two, the green represents the top five in steals, and the red represents the bottom five over the five-year stretch. The table shows that the three highest-scoring teams in this group also ranked in the top five in stolen bases. All three teams stole at least 0.79 runs per game while leading the group in runs scored.</p>
 <p>The Twins are the only other team above the league average of 4.45 runs per game over this stretch, and despite limited running, the Giants and Rockies followed — all bottom-five stealing teams.</p>
-<p>So, what does this show? Clearly, steals have increased since the bases got bigger in 2023. And in turn, most teams that stole bases won more often than teams that didn’t. Typically, it is shown that those who stole more also scored more runs. However, there are other factors that one must consider when it comes to overall team success, and stolen bases are just one aspect of that.</p>
-<p>While steals and wins are correlated, the data is not strong enough to suggest that stealing bases directly leads to more wins without considering other factors like team structure, park factor and pitching data.</p>
+<p>So, what does this show? Stolen bases increased significantly following MLB’s 2023 rule changes, and teams with more stolen bases generally had better winning percentages than those with fewer steals. However, this relationship wasn’t consistent across the league, as teams like the Cubs and Royals struggled despite stealing a high number of bases.</p>
+<p>The data also suggests that teams with higher stolen-base averages tended to score more runs. But steals are only one part of a team’s offensive production and overall success. Other factors like hitting, pitching and defensive performance also play significant roles.</p>
+<p>Ultimately, stealing bases can be one way to create more offensive opportunities, but this analysis and these trends are not strong enough to suggest that stealing more bases directly leads to more wins.</p>
 
 
 
