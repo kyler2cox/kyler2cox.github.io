@@ -371,8 +371,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<p>INTRO</p>
-<p>chart1</p>
+<p>The 2023 season was a significant one for Major League Baseball. The biggest reason? A variety of rule changes that changed the sport for the foreseeable future.</p>
+<p>Three main rule changes took effect before the season began: an added pitch clock, defensive shift restrictions and bigger bases. The pitch clock and defensive shift changes were the most notable, but bigger bases had a more difficult impact to measure.</p>
+<p>The logical assumption would be that bigger bases set the tone for more running on the basepaths. Teams without power-hitting lineups needed other ways to score runs, and stealing was the logical solution. But did more steals actually lead to more wins?</p>
+<p>First, let’s take a look at how much steals actually increased over the years. By using a line chart that shows a five-year stretch that includes two years before the rule change took place, we can view stolen base trends per game.</p>
+<p>Two teams are included. The Tampa Bay Rays led the league in steals per game from 2021 to 2025, and the San Francisco Giants recorded the fewest steals over this stretch. The light grey lines are individual teams, while the black line shows the league average.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -462,7 +465,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="fl">0.20</span>, <span class="fl">1.40</span>)) <span class="sc">+</span></span>
 <span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
 <span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Stolen bases are back, and they have been for a while"</span>,</span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Grey lines are individual MLB teams. Navy line represents the Rays (most steals over stretch), orange represents the Giants (least). The black line is the league average."</span>,</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Since the bases got bigger in 2023, stolen bases have increased... for the most part."</span>,</span>
 <span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Season"</span>,</span>
 <span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Stolen bases per game"</span>,</span>
 <span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Highlighted teams"</span>,</span>
@@ -484,7 +487,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>chart2</p>
+<p>As a whole, the average number of steals per game increased significantly when the rule change was enforced, jumping from 0.51 in 2022 to 0.72 in 2023. That trend continued, for the most part, with teams never averaging less than 0.71 steals per game league-wide, despite plateauing a bit after the initial jump.</p>
+<p>Interestingly enough, the Rays’ and Giants’ strategies differed. San Francisco did not attack the basepaths. In fact, they initially ran less. The Giants stole just 0.35 bags per contest in the 2023 season, while the number eventually jumped to 0.42 in 2025. That peak was slightly higher than their 2022 number with smaller bases (0.40).</p>
+<p>Tampa Bay took a much more aggressive approach on the basepaths. At just above the league average in 2022 with 0.59 steals per game, their average skyrocketed to 0.99 in 2023. That continued to increase the next two years; they finished with 1.20 average steals per game in 2025.</p>
+<p>But because the Rays stole more bases, did it contribute to more wins? To see that, here’s a scatterplot. It highlights the top five and bottom five teams in steals per game over the five-year stretch and each team’s winning percentage.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -528,7 +534,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
 <span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Do MLB teams that steal more bases win more games?"</span>,</span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Each dot is one MLB team's average from 2021 to 2025, with the five highest and lowest base stealers highlighted."</span>,</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Each dot is one MLB team's average from 2021-2025. There is a slight trend here:"</span>,</span>
 <span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Average stolen bases per game"</span>,</span>
 <span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Average winning percentage"</span>,</span>
 <span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Highlighted teams"</span>,</span>
@@ -550,7 +556,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>chart3</p>
+<p>As we can see, there is some correlation to higher win totals. The Brewers, Rays and Guardians have the three highest stolen base totals over that stretch, and all three are above the average league winning percentage over the last five years.</p>
+<p>However, the results aren’t otherworldly, despite suggesting that steals do help. The Royals and Cubs both fall below the winning percentage threshold, with Kansas City posting a .448 winning percentage over that stretch despite stealing .79 bases per game. The same can be said for the Cubs, who stole the same number of bases and were slightly below the average win percentage at .497.</p>
+<p>On the other side of the chart, the only team above the average win threshold was the Giants (.528) despite their league-low steal totals. The Tigers and Twins were just below .500, while the White Sox and Rockies sat as two of the worst teams in MLB from 2021-2025.</p>
+<p>This raises a question: If steals do help teams win more, at least slightly, that must mean they help teams score more runs, right? To find the answer, let’s look at a table chart that displays steals per game and winning percentage, categorized by runs per game.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -560,13 +569,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span> (<span class="at">avg_sb =</span> <span class="fu">round</span>(avg_sb, <span class="dv">2</span>),</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>          <span class="at">avg_runs =</span> <span class="fu">round</span>(avg_runs, <span class="dv">2</span>),</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">avg_win =</span> <span class="fu">round</span>(avg_win, <span class="dv">3</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(avg_win))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(avg_runs))</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>table_data <span class="sc">|&gt;</span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"How MLB's most and least active base-stealing teams compare:"</span>,</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Green = top five in steals; Red = bottom five. Averages for these 10 MLB teams from 2021-2025:"</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Looking at runs, teams who steal more (Green) typically score more than those who don't (Red)."</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">cell_text</span>(<span class="at">color=</span> <span class="st">"black"</span>, <span class="at">weight =</span> <span class="st">"bold"</span>, <span class="at">align =</span> <span class="st">"left"</span>),</span>
@@ -591,7 +600,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cell_text</span>(<span class="at">weight =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">14</span>)</span>
 <span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">opt_table_lines</span>(<span class="st">"default"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">opt_table_lines</span>(<span class="st">"none"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
 <span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">cell_text</span>(<span class="at">weight =</span> <span class="st">"bold"</span>),</span>
 <span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">locations =</span> <span class="fu">cells_body</span>(<span class="at">columns =</span> Tm)</span>
@@ -609,23 +618,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="cafsmkjywi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#cafsmkjywi table {
+<div id="kuefxvszew" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#kuefxvszew table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#cafsmkjywi thead, #cafsmkjywi tbody, #cafsmkjywi tfoot, #cafsmkjywi tr, #cafsmkjywi td, #cafsmkjywi th {
+#kuefxvszew thead, #kuefxvszew tbody, #kuefxvszew tfoot, #kuefxvszew tr, #kuefxvszew td, #kuefxvszew th {
   border-style: none;
 }
 
-#cafsmkjywi p {
+#kuefxvszew p {
   margin: 0;
   padding: 0;
 }
 
-#cafsmkjywi .gt_table {
+#kuefxvszew .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -637,13 +646,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   font-style: normal;
   background-color: #FFFFFF;
   width: auto;
-  border-top-style: solid;
+  border-top-style: none;
   border-top-width: 2px;
   border-top-color: #A8A8A8;
   border-right-style: none;
   border-right-width: 2px;
   border-right-color: #D3D3D3;
-  border-bottom-style: solid;
+  border-bottom-style: none;
   border-bottom-width: 2px;
   border-bottom-color: #A8A8A8;
   border-left-style: none;
@@ -651,12 +660,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#cafsmkjywi .gt_caption {
+#kuefxvszew .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#cafsmkjywi .gt_title {
+#kuefxvszew .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -668,7 +677,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#cafsmkjywi .gt_subtitle {
+#kuefxvszew .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -680,7 +689,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#cafsmkjywi .gt_heading {
+#kuefxvszew .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -692,17 +701,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#cafsmkjywi .gt_bottom_border {
-  border-bottom-style: solid;
+#kuefxvszew .gt_bottom_border {
+  border-bottom-style: none;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#cafsmkjywi .gt_col_headings {
-  border-top-style: solid;
+#kuefxvszew .gt_col_headings {
+  border-top-style: none;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
-  border-bottom-style: solid;
+  border-bottom-style: none;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
   border-left-style: none;
@@ -713,7 +722,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#cafsmkjywi .gt_col_heading {
+#kuefxvszew .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -733,7 +742,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#cafsmkjywi .gt_column_spanner_outer {
+#kuefxvszew .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -745,16 +754,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#cafsmkjywi .gt_column_spanner_outer:first-child {
+#kuefxvszew .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#cafsmkjywi .gt_column_spanner_outer:last-child {
+#kuefxvszew .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#cafsmkjywi .gt_column_spanner {
-  border-bottom-style: solid;
+#kuefxvszew .gt_column_spanner {
+  border-bottom-style: none;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
   vertical-align: bottom;
@@ -765,11 +774,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#cafsmkjywi .gt_spanner_row {
+#kuefxvszew .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#cafsmkjywi .gt_group_heading {
+#kuefxvszew .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -779,10 +788,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   font-size: 100%;
   font-weight: initial;
   text-transform: inherit;
-  border-top-style: solid;
+  border-top-style: none;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
-  border-bottom-style: solid;
+  border-bottom-style: none;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
   border-left-style: none;
@@ -795,36 +804,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#cafsmkjywi .gt_empty_group_heading {
+#kuefxvszew .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
   font-weight: initial;
-  border-top-style: solid;
+  border-top-style: none;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
-  border-bottom-style: solid;
+  border-bottom-style: none;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
   vertical-align: middle;
 }
 
-#cafsmkjywi .gt_from_md > :first-child {
+#kuefxvszew .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#cafsmkjywi .gt_from_md > :last-child {
+#kuefxvszew .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#cafsmkjywi .gt_row {
+#kuefxvszew .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
   padding-right: 5px;
   margin: 10px;
-  border-top-style: solid;
+  border-top-style: none;
   border-top-width: 1px;
   border-top-color: #D3D3D3;
   border-left-style: none;
@@ -837,26 +846,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#cafsmkjywi .gt_stub {
+#kuefxvszew .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
   font-weight: initial;
   text-transform: inherit;
-  border-right-style: solid;
+  border-right-style: none;
   border-right-width: 2px;
   border-right-color: #D3D3D3;
   padding-left: 5px;
   padding-right: 5px;
 }
 
-#cafsmkjywi .gt_stub_row_group {
+#kuefxvszew .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
   font-weight: initial;
   text-transform: inherit;
-  border-right-style: solid;
+  border-right-style: none;
   border-right-width: 2px;
   border-right-color: #D3D3D3;
   padding-left: 5px;
@@ -864,15 +873,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#cafsmkjywi .gt_row_group_first td {
+#kuefxvszew .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#cafsmkjywi .gt_row_group_first th {
+#kuefxvszew .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#cafsmkjywi .gt_summary_row {
+#kuefxvszew .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -882,26 +891,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#cafsmkjywi .gt_first_summary_row {
-  border-top-style: solid;
+#kuefxvszew .gt_first_summary_row {
+  border-top-style: none;
   border-top-color: #D3D3D3;
 }
 
-#cafsmkjywi .gt_first_summary_row.thick {
+#kuefxvszew .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#cafsmkjywi .gt_last_summary_row {
+#kuefxvszew .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
   padding-right: 5px;
-  border-bottom-style: solid;
+  border-bottom-style: none;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#cafsmkjywi .gt_grand_summary_row {
+#kuefxvszew .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -911,40 +920,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#cafsmkjywi .gt_first_grand_summary_row {
+#kuefxvszew .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
   padding-right: 5px;
-  border-top-style: double;
+  border-top-style: none;
   border-top-width: 6px;
   border-top-color: #D3D3D3;
 }
 
-#cafsmkjywi .gt_last_grand_summary_row_top {
+#kuefxvszew .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
   padding-right: 5px;
-  border-bottom-style: double;
+  border-bottom-style: none;
   border-bottom-width: 6px;
   border-bottom-color: #D3D3D3;
 }
 
-#cafsmkjywi .gt_striped {
+#kuefxvszew .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#cafsmkjywi .gt_table_body {
-  border-top-style: solid;
+#kuefxvszew .gt_table_body {
+  border-top-style: none;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
-  border-bottom-style: solid;
+  border-bottom-style: none;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#cafsmkjywi .gt_footnotes {
+#kuefxvszew .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -958,7 +967,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#cafsmkjywi .gt_footnote {
+#kuefxvszew .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -967,7 +976,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#cafsmkjywi .gt_sourcenotes {
+#kuefxvszew .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -981,7 +990,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#cafsmkjywi .gt_sourcenote {
+#kuefxvszew .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -989,72 +998,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#cafsmkjywi .gt_left {
+#kuefxvszew .gt_left {
   text-align: left;
 }
 
-#cafsmkjywi .gt_center {
+#kuefxvszew .gt_center {
   text-align: center;
 }
 
-#cafsmkjywi .gt_right {
+#kuefxvszew .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#cafsmkjywi .gt_font_normal {
+#kuefxvszew .gt_font_normal {
   font-weight: normal;
 }
 
-#cafsmkjywi .gt_font_bold {
+#kuefxvszew .gt_font_bold {
   font-weight: bold;
 }
 
-#cafsmkjywi .gt_font_italic {
+#kuefxvszew .gt_font_italic {
   font-style: italic;
 }
 
-#cafsmkjywi .gt_super {
+#kuefxvszew .gt_super {
   font-size: 65%;
 }
 
-#cafsmkjywi .gt_footnote_marks {
+#kuefxvszew .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#cafsmkjywi .gt_asterisk {
+#kuefxvszew .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#cafsmkjywi .gt_indent_1 {
+#kuefxvszew .gt_indent_1 {
   text-indent: 5px;
 }
 
-#cafsmkjywi .gt_indent_2 {
+#kuefxvszew .gt_indent_2 {
   text-indent: 10px;
 }
 
-#cafsmkjywi .gt_indent_3 {
+#kuefxvszew .gt_indent_3 {
   text-indent: 15px;
 }
 
-#cafsmkjywi .gt_indent_4 {
+#kuefxvszew .gt_indent_4 {
   text-indent: 20px;
 }
 
-#cafsmkjywi .gt_indent_5 {
+#kuefxvszew .gt_indent_5 {
   text-indent: 25px;
 }
 
-#cafsmkjywi .katex-display {
+#kuefxvszew .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#cafsmkjywi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#kuefxvszew div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1065,7 +1074,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td colspan="4" class="gt_heading gt_title gt_font_normal" style="text-align: left; color: #000000; font-weight: bold;">How MLB's most and least active base-stealing teams compare:</td>
 </tr>
 <tr class="gt_heading even">
-<td colspan="4" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style="text-align: left; color: #000000;">Green = top five in steals; Red = bottom five. Averages for these 10 MLB teams from 2021-2025:</td>
+<td colspan="4" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style="text-align: left; color: #000000;">Looking at runs, teams who steal more (Green) typically score more than those who don't (Red).</td>
 </tr>
 <tr class="gt_col_headings header">
 <th id="Tm" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="border-bottom-width: 3px; border-bottom-style: solid; border-bottom-color: #000000; font-size: 14; font-weight: bold" scope="col">Team</th>
@@ -1082,10 +1091,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td class="gt_row gt_right" headers="avg_win" style="background-color: #A8DFA5">0.572</td>
 </tr>
 <tr class="even">
+<td class="gt_row gt_left" headers="Tm" style="font-weight: bold; background-color: #A8DFA5">Chicago Cubs</td>
+<td class="gt_row gt_right" headers="avg_sb" style="background-color: #A8DFA5">0.79</td>
+<td class="gt_row gt_right" headers="avg_runs" style="background-color: #A8DFA5">4.58</td>
+<td class="gt_row gt_right" headers="avg_win" style="background-color: #A8DFA5">0.497</td>
+</tr>
+<tr class="odd">
 <td class="gt_row gt_left" headers="Tm" style="font-weight: bold; background-color: #A8DFA5">Tampa Bay Rays</td>
 <td class="gt_row gt_right" headers="avg_sb" style="background-color: #A8DFA5">0.88</td>
 <td class="gt_row gt_right" headers="avg_runs" style="background-color: #A8DFA5">4.57</td>
 <td class="gt_row gt_right" headers="avg_win" style="background-color: #A8DFA5">0.546</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Tm" style="font-weight: bold; background-color: #F4C7C3">Minnesota Twins</td>
+<td class="gt_row gt_right" headers="avg_sb" style="background-color: #F4C7C3">0.44</td>
+<td class="gt_row gt_right" headers="avg_runs" style="background-color: #F4C7C3">4.47</td>
+<td class="gt_row gt_right" headers="avg_win" style="background-color: #F4C7C3">0.481</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm" style="font-weight: bold; background-color: #F4C7C3">San Francisco Giants</td>
+<td class="gt_row gt_right" headers="avg_sb" style="background-color: #F4C7C3">0.40</td>
+<td class="gt_row gt_right" headers="avg_runs" style="background-color: #F4C7C3">4.43</td>
+<td class="gt_row gt_right" headers="avg_win" style="background-color: #F4C7C3">0.528</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Tm" style="font-weight: bold; background-color: #F4C7C3">Colorado Rockies</td>
+<td class="gt_row gt_right" headers="avg_sb" style="background-color: #F4C7C3">0.46</td>
+<td class="gt_row gt_right" headers="avg_runs" style="background-color: #F4C7C3">4.25</td>
+<td class="gt_row gt_right" headers="avg_win" style="background-color: #F4C7C3">0.377</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Tm" style="font-weight: bold; background-color: #A8DFA5">Cleveland Guardians</td>
@@ -1094,46 +1127,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td class="gt_row gt_right" headers="avg_win" style="background-color: #A8DFA5">0.529</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Tm" style="font-weight: bold; background-color: #F4C7C3">San Francisco Giants</td>
-<td class="gt_row gt_right" headers="avg_sb" style="background-color: #F4C7C3">0.40</td>
-<td class="gt_row gt_right" headers="avg_runs" style="background-color: #F4C7C3">4.43</td>
-<td class="gt_row gt_right" headers="avg_win" style="background-color: #F4C7C3">0.528</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Tm" style="font-weight: bold; background-color: #A8DFA5">Chicago Cubs</td>
-<td class="gt_row gt_right" headers="avg_sb" style="background-color: #A8DFA5">0.79</td>
-<td class="gt_row gt_right" headers="avg_runs" style="background-color: #A8DFA5">4.58</td>
-<td class="gt_row gt_right" headers="avg_win" style="background-color: #A8DFA5">0.497</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="Tm" style="font-weight: bold; background-color: #F4C7C3">Detroit Tigers</td>
-<td class="gt_row gt_right" headers="avg_sb" style="background-color: #F4C7C3">0.44</td>
-<td class="gt_row gt_right" headers="avg_runs" style="background-color: #F4C7C3">4.14</td>
-<td class="gt_row gt_right" headers="avg_win" style="background-color: #F4C7C3">0.486</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Tm" style="font-weight: bold; background-color: #F4C7C3">Minnesota Twins</td>
-<td class="gt_row gt_right" headers="avg_sb" style="background-color: #F4C7C3">0.44</td>
-<td class="gt_row gt_right" headers="avg_runs" style="background-color: #F4C7C3">4.47</td>
-<td class="gt_row gt_right" headers="avg_win" style="background-color: #F4C7C3">0.481</td>
-</tr>
-<tr class="even">
 <td class="gt_row gt_left" headers="Tm" style="font-weight: bold; background-color: #A8DFA5">Kansas City Royals</td>
 <td class="gt_row gt_right" headers="avg_sb" style="background-color: #A8DFA5">0.79</td>
 <td class="gt_row gt_right" headers="avg_runs" style="background-color: #A8DFA5">4.18</td>
 <td class="gt_row gt_right" headers="avg_win" style="background-color: #A8DFA5">0.448</td>
 </tr>
 <tr class="odd">
+<td class="gt_row gt_left" headers="Tm" style="font-weight: bold; background-color: #F4C7C3">Detroit Tigers</td>
+<td class="gt_row gt_right" headers="avg_sb" style="background-color: #F4C7C3">0.44</td>
+<td class="gt_row gt_right" headers="avg_runs" style="background-color: #F4C7C3">4.14</td>
+<td class="gt_row gt_right" headers="avg_win" style="background-color: #F4C7C3">0.486</td>
+</tr>
+<tr class="even">
 <td class="gt_row gt_left" headers="Tm" style="font-weight: bold; background-color: #F4C7C3">Chicago White Sox</td>
 <td class="gt_row gt_right" headers="avg_sb" style="background-color: #F4C7C3">0.46</td>
 <td class="gt_row gt_right" headers="avg_runs" style="background-color: #F4C7C3">4.04</td>
 <td class="gt_row gt_right" headers="avg_win" style="background-color: #F4C7C3">0.415</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="Tm" style="font-weight: bold; background-color: #F4C7C3">Colorado Rockies</td>
-<td class="gt_row gt_right" headers="avg_sb" style="background-color: #F4C7C3">0.46</td>
-<td class="gt_row gt_right" headers="avg_runs" style="background-color: #F4C7C3">4.25</td>
-<td class="gt_row gt_right" headers="avg_win" style="background-color: #F4C7C3">0.377</td>
 </tr>
 </tbody><tfoot>
 <tr class="gt_sourcenotes odd">
@@ -1146,7 +1155,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>CONCLUSION</p>
+<p>Like chart two, the green represents the top five in steals, and the red represents the bottom five over the five-year stretch. The table shows that for the top three teams, stolen bases did turn into runs. The Brewers, Cubs and Rays all rank in the top five for steals, while leading the group in runs scored.</p>
+<p>The Twins are the only other team above the league average of 4.45 runs per game over this stretch, and despite limited running, the Giants and Rockies followed — all bottom-five stealing teams.</p>
+<p>So, what does this show? Clearly, steals have increased since the bases got bigger in 2023. And in turn, most teams that stole bases won more often than teams that didn’t. Typically, it is shown that those who stole more also scored more runs. However, there are other factors that one must consider when it comes to overall team success, and stolen bases are just one aspect of that.</p>
+<p>While steals and wins are correlated, the data is not strong enough to suggest that stealing bases directly leads to more wins without considering other factors like team structure, park factor and pitching data.</p>
 
 
 
