@@ -516,13 +516,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(</span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Top five in steals"</span> <span class="ot">=</span> <span class="st">"forestgreen"</span>,</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Top five in steals"</span> <span class="ot">=</span> <span class="st">"#228B22"</span>,</span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bottom five in steals"</span> <span class="ot">=</span> <span class="st">"#C0392B"</span></span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
 <span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Do MLB teams that steal more bases win more games?"</span>,</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Each dot is one MLB team's average from 2021-2025. Teams that stole more, typically won more."</span>,</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Each dot is one MLB team's average from 2021-2025. Teams that stole more typically won more."</span>,</span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Average stolen bases per game"</span>,</span>
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Average winning percentage"</span>,</span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Highlighted teams"</span>,</span>
@@ -563,7 +563,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"How MLB's most and least active base-stealing teams compare:"</span>,</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Green highlights the five teams with the most steals per game, while red identifies the five with the fewest, categorized by runs per game."</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Green highlights the five teams with the most steals per game, while red highlights the five with the fewest, categorized by runs per game."</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">cell_text</span>(<span class="at">color=</span> <span class="st">"black"</span>, <span class="at">weight =</span> <span class="st">"bold"</span>, <span class="at">align =</span> <span class="st">"left"</span>),</span>
@@ -606,23 +606,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="bjelkukgqe" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#bjelkukgqe table {
+<div id="qhztkrooqf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qhztkrooqf table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#bjelkukgqe thead, #bjelkukgqe tbody, #bjelkukgqe tfoot, #bjelkukgqe tr, #bjelkukgqe td, #bjelkukgqe th {
+#qhztkrooqf thead, #qhztkrooqf tbody, #qhztkrooqf tfoot, #qhztkrooqf tr, #qhztkrooqf td, #qhztkrooqf th {
   border-style: none;
 }
 
-#bjelkukgqe p {
+#qhztkrooqf p {
   margin: 0;
   padding: 0;
 }
 
-#bjelkukgqe .gt_table {
+#qhztkrooqf .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -648,12 +648,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#bjelkukgqe .gt_caption {
+#qhztkrooqf .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#bjelkukgqe .gt_title {
+#qhztkrooqf .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -665,7 +665,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#bjelkukgqe .gt_subtitle {
+#qhztkrooqf .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -677,7 +677,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#bjelkukgqe .gt_heading {
+#qhztkrooqf .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -689,13 +689,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#bjelkukgqe .gt_bottom_border {
+#qhztkrooqf .gt_bottom_border {
   border-bottom-style: none;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#bjelkukgqe .gt_col_headings {
+#qhztkrooqf .gt_col_headings {
   border-top-style: none;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -710,7 +710,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#bjelkukgqe .gt_col_heading {
+#qhztkrooqf .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -730,7 +730,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#bjelkukgqe .gt_column_spanner_outer {
+#qhztkrooqf .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -742,15 +742,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#bjelkukgqe .gt_column_spanner_outer:first-child {
+#qhztkrooqf .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#bjelkukgqe .gt_column_spanner_outer:last-child {
+#qhztkrooqf .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#bjelkukgqe .gt_column_spanner {
+#qhztkrooqf .gt_column_spanner {
   border-bottom-style: none;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -762,11 +762,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#bjelkukgqe .gt_spanner_row {
+#qhztkrooqf .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#bjelkukgqe .gt_group_heading {
+#qhztkrooqf .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -792,7 +792,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#bjelkukgqe .gt_empty_group_heading {
+#qhztkrooqf .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -807,15 +807,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#bjelkukgqe .gt_from_md > :first-child {
+#qhztkrooqf .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#bjelkukgqe .gt_from_md > :last-child {
+#qhztkrooqf .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#bjelkukgqe .gt_row {
+#qhztkrooqf .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -834,7 +834,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#bjelkukgqe .gt_stub {
+#qhztkrooqf .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -847,7 +847,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#bjelkukgqe .gt_stub_row_group {
+#qhztkrooqf .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -861,15 +861,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#bjelkukgqe .gt_row_group_first td {
+#qhztkrooqf .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#bjelkukgqe .gt_row_group_first th {
+#qhztkrooqf .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#bjelkukgqe .gt_summary_row {
+#qhztkrooqf .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -879,16 +879,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#bjelkukgqe .gt_first_summary_row {
+#qhztkrooqf .gt_first_summary_row {
   border-top-style: none;
   border-top-color: #D3D3D3;
 }
 
-#bjelkukgqe .gt_first_summary_row.thick {
+#qhztkrooqf .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#bjelkukgqe .gt_last_summary_row {
+#qhztkrooqf .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -898,7 +898,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#bjelkukgqe .gt_grand_summary_row {
+#qhztkrooqf .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -908,7 +908,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#bjelkukgqe .gt_first_grand_summary_row {
+#qhztkrooqf .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -918,7 +918,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#bjelkukgqe .gt_last_grand_summary_row_top {
+#qhztkrooqf .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -928,11 +928,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#bjelkukgqe .gt_striped {
+#qhztkrooqf .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#bjelkukgqe .gt_table_body {
+#qhztkrooqf .gt_table_body {
   border-top-style: none;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -941,7 +941,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#bjelkukgqe .gt_footnotes {
+#qhztkrooqf .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -955,7 +955,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#bjelkukgqe .gt_footnote {
+#qhztkrooqf .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -964,7 +964,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#bjelkukgqe .gt_sourcenotes {
+#qhztkrooqf .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -978,7 +978,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#bjelkukgqe .gt_sourcenote {
+#qhztkrooqf .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -986,72 +986,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#bjelkukgqe .gt_left {
+#qhztkrooqf .gt_left {
   text-align: left;
 }
 
-#bjelkukgqe .gt_center {
+#qhztkrooqf .gt_center {
   text-align: center;
 }
 
-#bjelkukgqe .gt_right {
+#qhztkrooqf .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#bjelkukgqe .gt_font_normal {
+#qhztkrooqf .gt_font_normal {
   font-weight: normal;
 }
 
-#bjelkukgqe .gt_font_bold {
+#qhztkrooqf .gt_font_bold {
   font-weight: bold;
 }
 
-#bjelkukgqe .gt_font_italic {
+#qhztkrooqf .gt_font_italic {
   font-style: italic;
 }
 
-#bjelkukgqe .gt_super {
+#qhztkrooqf .gt_super {
   font-size: 65%;
 }
 
-#bjelkukgqe .gt_footnote_marks {
+#qhztkrooqf .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#bjelkukgqe .gt_asterisk {
+#qhztkrooqf .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#bjelkukgqe .gt_indent_1 {
+#qhztkrooqf .gt_indent_1 {
   text-indent: 5px;
 }
 
-#bjelkukgqe .gt_indent_2 {
+#qhztkrooqf .gt_indent_2 {
   text-indent: 10px;
 }
 
-#bjelkukgqe .gt_indent_3 {
+#qhztkrooqf .gt_indent_3 {
   text-indent: 15px;
 }
 
-#bjelkukgqe .gt_indent_4 {
+#qhztkrooqf .gt_indent_4 {
   text-indent: 20px;
 }
 
-#bjelkukgqe .gt_indent_5 {
+#qhztkrooqf .gt_indent_5 {
   text-indent: 25px;
 }
 
-#bjelkukgqe .katex-display {
+#qhztkrooqf .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#bjelkukgqe div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#qhztkrooqf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1062,7 +1062,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td colspan="4" class="gt_heading gt_title gt_font_normal" style="text-align: left; color: #000000; font-weight: bold;">How MLB's most and least active base-stealing teams compare:</td>
 </tr>
 <tr class="gt_heading even">
-<td colspan="4" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style="text-align: left; color: #000000;">Green highlights the five teams with the most steals per game, while red identifies the five with the fewest, categorized by runs per game.</td>
+<td colspan="4" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style="text-align: left; color: #000000;">Green highlights the five teams with the most steals per game, while red highlights the five with the fewest, categorized by runs per game.</td>
 </tr>
 <tr class="gt_col_headings header">
 <th id="Tm" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="border-bottom-width: 3px; border-bottom-style: solid; border-bottom-color: #000000; font-size: 14; font-weight: bold" scope="col">Team</th>
